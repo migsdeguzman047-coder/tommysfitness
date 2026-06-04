@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Staff Dashboard</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f0f0f;
+    color: white;
+}
+
+.header {
+    background: #ff1e1e;
+    padding: 20px;
+    text-align: center;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background: #ff1e1e;
+    padding: 15px;
+}
+
+td {
+    padding: 15px;
+    background: #1a1a1a;
+    text-align: center;
+}
+
+.status-select {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    outline: none;
+    width: 110px;
+}
+
+.status-paid {
+    background: #1a7a1a;
+    color: #aaffaa;
+}
+
+.status-unpaid {
+    background: #7a1a1a;
+    color: #ffaaaa;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background: red;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #ff4d4d;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+    STAFF DASHBOARD
+</div>
+
+<div class="container">
+
+    <h2>Registered Members</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Member ID</th>
+                <th>Name</th>
+                <th>Contact</th>
+                <th>Plan</th>
+                <th>Registration Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="memberTable"></tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+async function loadMembers() {
+
+    const response = await fetch('/members');
+    const data     = await response.json();
+
+    let rows = '';
+
+    data.forEach(member => {
+
+        const isPaid      = member.Status === 'Paid';
+        const selectClass = isPaid ? 'status-select status-paid' : 'status-select status-unpaid';
+
+        const rawDate = member.RegistrationDate;
+        const formattedDate = rawDate
+            ? new Date(rawDate).toLocaleDateString("en-PH", {
+                year: "numeric",
+                month: "short",
+                day: "numeric"
+              })
+            : "—";
+
+        rows += `
+            <tr id="row-${member.MemberID}">
+                <td>${member.MemberID}</td>
+                <td>${member.Name}</td>
+                <td>${member.ContactNo}</td>
+                <td>${member.MembershipPlan}</td>
+                <td>${formattedDate}</td>
+                <td>
+                    <select
+                        class="${selectClass}"
+                        onchange="updateStatus('${member.MemberID}', this)"
+                    >
+                        <option value="Paid"   ${isPaid  ? 'selected' : ''}>Paid</option>
+                        <option value="Unpaid" ${!isPaid ? 'selected' : ''}>Unpaid</option>
+                    </select>
+                </td>
+                <td>
+                    <button onclick="deleteMember('${member.MemberID}')">Delete</button>
+                </td>
+            </tr>
+        `;
+
+    });
+
+    document.getElementById("memberTable").innerHTML = rows;
+}
+
+async function updateStatus(memberID, selectEl) {
+
+    const newStatus = selectEl.value;
+
+    selectEl.className = newStatus === 'Paid'
+        ? 'status-select status-paid'
+        : 'status-select status-unpaid';
+
+    try {
+
+        const response = await fetch('/update-status/' + memberID, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ Status: newStatus })
+        });
+
+        const result = await response.text();
+
+        if (!response.ok) {
+            alert('Failed to update status: ' + result);
+            loadMembers();
+        }
+
+    } catch (error) {
+        alert('Connection error: ' + error.message);
+        loadMembers();
+    }
+
+}
+
+async function deleteMember(id) {
+
+    const confirmDelete = confirm("Are you sure you want to delete member " + id + "?");
+
+    if (confirmDelete) {
+
+        const response = await fetch('/delete-member/' + id, { method: 'DELETE' });
+        const result   = await response.text();
+
+        alert(result);
+        loadMembers();
+
+    }
+
+}
+
+loadMembers();
+
+</script>
+
+</body>
+</html>

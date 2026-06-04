@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fitness Hub Login</title>
+
+<style>
+
+body{
+
+    margin:0;
+    font-family:Arial;
+    background:black;
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    height:100vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.8),rgba(0,0,0,0.8)),
+    url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438');
+
+    background-size:cover;
+
+}
+
+.login-box{
+
+    width:400px;
+    background:#111;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    border:2px solid red;
+
+    box-shadow:0 0 20px red;
+
+}
+
+h1{
+
+    text-align:center;
+    color:red;
+    margin-bottom:30px;
+
+}
+
+input{
+
+    width:92%;
+    padding:15px;
+
+    margin-top:15px;
+
+    border:none;
+    border-radius:10px;
+
+    background:#1f1f1f;
+    color:white;
+
+}
+
+button{
+
+    width:100%;
+    padding:15px;
+
+    margin-top:20px;
+
+    border:none;
+
+    background:red;
+    color:white;
+
+    border-radius:10px;
+
+    font-size:18px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    background:#ff4d4d;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h1>TOMMY'S FITNESS HUB STAFF LOGIN</h1>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">
+
+LOGIN
+
+</button>
+
+</div>
+
+<script>
+
+function login(){
+
+    const username =
+    document.getElementById("username").value;
+
+    const password =
+    document.getElementById("password").value;
+
+    if(username === "admin" && password === "1234"){
+
+        window.location.href = "/staff.html";
+
+    }
+
+    else{
+
+        alert("Invalid Login");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

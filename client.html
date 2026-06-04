@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tommy's Fitness Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: black;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .left {
+            width: 45%;
+            background:
+                linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)),
+                url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .logo {
+            width: 350px;
+            margin-bottom: 20px;
+        }
+
+        .title {
+            font-size: 60px;
+            font-weight: bold;
+            color: #ff1e1e;
+        }
+
+        .subtitle {
+            font-size: 25px;
+            margin-top: 10px;
+            color: white;
+        }
+
+        .left p {
+            margin-top: 20px;
+            text-align: center;
+            color: #ddd;
+            line-height: 1.8;
+        }
+
+        .right {
+            width: 55%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            background:
+                linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)),
+                url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .form-box {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(0,0,0,0.75);
+            border: 2px solid #ff1e1e;
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 20px rgba(255,0,0,0.3);
+        }
+
+        .form-box h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ff1e1e;
+            font-size: 40px;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+        }
+
+        .input-box label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .input-box input,
+        .input-box select {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            background: #1c1c1c;
+            color: white;
+            font-size: 16px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #ff1e1e;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ff3b3b;
+            transform: scale(1.03);
+        }
+        
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-overlay.active {
+            display: flex;
+        }
+
+        .popup-box {
+            background: #1c1c1c;
+            border: 2px solid #ff1e1e;
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 0 30px rgba(255,0,0,0.4);
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to   { transform: scale(1);   opacity: 1; }
+        }
+
+        .popup-box h2 {
+            color: #ff1e1e;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .detail-box {
+            background: #111;
+            border: 1px solid #ff1e1e;
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            font-size: 15px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .member-id-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 3px;
+        }
+
+        .proceed-msg {
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .popup-box .close-btn {
+            width: 100%;
+            padding: 13px;
+            background: #ff1e1e;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .popup-box .close-btn:hover {
+            background: #ff3b3b;
+            transform: scale(1.03);
+        }
+
+        @media(max-width:900px) {
+            .container { flex-direction: column; }
+            .left, .right { width: 100%; }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="left">
+            <img src="image.png" class="logo">
+            <div class="title">STRONGER</div>
+            <div class="subtitle">EVERYDAY</div>
+            <p>
+                Commit. Train. Achieve.<br>
+                Join Tommy's Fitness Hub today<br>
+                and transform your body.
+            </p>
+        </div>
+
+        <div class="right">
+            <div class="form-box">
+
+                <h1>MEMBER REGISTRATION</h1>
+
+                <div class="input-box">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="Enter Full Name">
+                </div>
+
+                <div class="input-box">
+                    <label>Contact Number</label>
+                    <input type="text" id="contact" placeholder="09XXXXXXXXX">
+                </div>
+
+                <div class="input-box">
+                    <label>Membership Plan</label>
+                    <select id="plan">
+                        <option>15 Days</option>
+                        <option>30 Days</option>
+                    </select>
+                </div>
+
+                <button class="btn" onclick="registerMember()">REGISTER NOW</button>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-box">
+
+            <h2>THANK YOU FOR REGISTERING!</h2>
+
+            <div class="detail-box">
+
+                <div class="detail-row">
+                    <span class="detail-label">Member ID</span>
+                    <span class="member-id-value" id="popupMemberID">—</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Full Name</span>
+                    <span class="detail-value" id="popupName">—</span>
+                </div>
+
+            </div>
+
+            <div class="proceed-msg">
+                Please proceed to the counter for the payment.
+            </div>
+
+            <button class="close-btn" onclick="closePopup()">OK</button>
+
+        </div>
+    </div>
+
+<script>
+
+    async function registerMember() {
+
+        const name    = document.getElementById("name").value.trim();
+        const contact = document.getElementById("contact").value.trim();
+        const plan    = document.getElementById("plan").value;
+
+        if (!name || !contact) {
+            alert("Please fill in all fields.");
+            return;
+        }
+
+        try {
+
+            const response = await fetch("http://localhost:3000/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ Name: name, ContactNo: contact, MembershipPlan: plan })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+
+                document.getElementById("popupMemberID").textContent = result.MemberID;
+                document.getElementById("popupName").textContent     = name;
+
+                document.getElementById("popupOverlay").classList.add("active");
+
+            } else {
+                alert("Registration failed: " + result.message);
+            }
+
+        } catch (error) {
+            console.log(error);
+            alert("ERROR: " + error.message);
+        }
+
+    }
+
+    function closePopup() {
+
+        document.getElementById("popupOverlay").classList.remove("active");
+
+        document.getElementById("name").value    = "";
+        document.getElementById("contact").value = "";
+        document.getElementById("plan").selectedIndex = 0;
+
+    }
+
+</script>
+
+</body>
+</html>
